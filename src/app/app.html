@@ -1,0 +1,34 @@
+<form class="login-container" (submit)="onSubmit($event)" novalidate>
+  <h2>Login</h2>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="text" id="email" [field]="loginForm.email" placeholder="Enter your email" />
+    <div class="error-container">
+      @if((loginForm.email().touched() || loginForm().submitting()) &&  loginForm.email().errors(); as errors) {
+        @for(error of errors;  track error.kind) {
+          <span class="error-text">*{{ error.message }}</span>
+        }
+      }
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input type="password" id="password" [field]="loginForm.password" placeholder="Enter your password" />
+    <div class="error-container">
+      @if((loginForm.password().touched() || loginForm().submitting()) &&  loginForm.password().errors(); as errors) {
+        @for(error of errors;  track error.kind) {
+          <span class="error-text">*{{ error.message }}</span>
+        }
+      }
+    </div>
+  </div>
+
+  <button type="submit" class="submit-btn" [disabled]="loginForm().invalid()">
+    Login
+  </button>
+    <button type="submit" class="submit-btn" (click)="loginData()">
+    Prefill form
+  </button>
+</form>
